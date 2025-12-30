@@ -1,6 +1,3 @@
-// Example test file for Weather Dashboard
-// Add your test framework (Jest, Mocha, etc.) and run tests
-
 // Test: getWeatherDesc function
 function testGetWeatherDesc() {
   const result = getWeatherDesc(0);
