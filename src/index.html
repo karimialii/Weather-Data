@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather Dashboard - Real-time Weather Analysis Tool</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- FontAwesome for Weather Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap');
+
+        body {
+            font-family: 'Roboto', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-black text-white min-h-screen flex flex-col">
+
+    <div class="px-4 pt-4 sm:px-[60px] sm:pt-[40px]">
+        <nav class="bg-[#202020] h-auto py-4 px-4 flex flex-col sm:flex-row justify-between items-center rounded-md shadow-lg"
+            data-aos="fade-down" data-aos-duration="1000">
+            <div class="text-[20px] sm:text-[28px] font-extrabold tracking-tight mb-2 sm:mb-0">
+                WEATHER DASHBOARD
+            </div>
+            <ul
+                class="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-[32px] text-[13px] sm:text-[15px] font-medium w-full sm:w-auto text-center">
+                <li><a href="#home" class="hover:text-orange-500">HOME</a></li>
+                <li><a href="#features" class="hover:text-orange-500">FEATURES</a></li>
+                <li><a href="#docs" class="hover:text-orange-500">DOCUMENTATION</a></li>
+                <li><a href="#contact" class="hover:text-orange-500">CONTACT</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex-grow container mx-auto px-4 py-8 sm:px-[60px]">
+
+        <!-- Hero Section -->
+        <div id="home" class="mb-16">
+            <h1 class="text-4xl sm:text-6xl font-bold uppercase text-white mb-4">Weather Dashboard</h1>
+            <p class="text-gray-400 text-lg mb-8 max-w-2xl">A powerful real-time weather analysis tool with historical data visualization, forecasting, and solar/wind analysis capabilities.</p>
+            <a href="dashboard.html" class="inline-block bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-8 rounded-lg transition duration-300">
+                Open Dashboard <i class="fas fa-arrow-right ml-2"></i>
+            </a>
+        </div>
+
+        <!-- Features Section -->
+        <section id="features" class="mb-16">
+            <h2 class="text-3xl font-bold mb-8 border-l-4 border-orange-500 pl-3">Features</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-[#202020] p-6 rounded-lg hover:bg-[#2a2a2a] transition">
+                    <i class="fas fa-cloud-sun text-3xl text-orange-500 mb-3"></i>
+                    <h3 class="text-xl font-bold mb-2">Real-time Forecast</h3>
+                    <p class="text-gray-400">Get current weather conditions and 7-day forecasts for any location on Earth.</p>
+                </div>
+
+                <div class="bg-[#202020] p-6 rounded-lg hover:bg-[#2a2a2a] transition">
+                    <i class="fas fa-history text-3xl text-blue-500 mb-3"></i>
+                    <h3 class="text-xl font-bold mb-2">Historical Data</h3>
+                    <p class="text-gray-400">Analyze weather patterns from the past with detailed hourly data.</p>
+                </div>
+
+                <div class="bg-[#202020] p-6 rounded-lg hover:bg-[#2a2a2a] transition">
+                    <i class="fas fa-solar-panel text-3xl text-yellow-500 mb-3"></i>
+                    <h3 class="text-xl font-bold mb-2">Solar Analysis</h3>
+                    <p class="text-gray-400">Calculate solar irradiance and optimize panel placement with tilt/azimuth settings.</p>
+                </div>
+
+                <div class="bg-[#202020] p-6 rounded-lg hover:bg-[#2a2a2a] transition">
+                    <i class="fas fa-wind text-3xl text-green-500 mb-3"></i>
+                    <h3 class="text-xl font-bold mb-2">Wind Study</h3>
+                    <p class="text-gray-400">Analyze wind speed and direction at multiple altitudes for wind energy assessment.</p>
+                </div>
+
+                <div class="bg-[#202020] p-6 rounded-lg hover:bg-[#2a2a2a] transition">
+                    <i class="fas fa-download text-3xl text-green-600 mb-3"></i>
+                    <h3 class="text-xl font-bold mb-2">Export Data</h3>
+                    <p class="text-gray-400">Download weather data in CSV format for analysis and integration.</p>
+                </div>
+
+                <div class="bg-[#202020] p-6 rounded-lg hover:bg-[#2a2a2a] transition">
+                    <i class="fas fa-chart-line text-3xl text-purple-500 mb-3"></i>
+                    <h3 class="text-xl font-bold mb-2">Interactive Charts</h3>
+                    <p class="text-gray-400">Visualize weather data with responsive, interactive Chart.js graphs.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Documentation Section -->
+        <section id="docs" class="mb-16">
+            <h2 class="text-3xl font-bold mb-8 border-l-4 border-orange-500 pl-3">How to Use</h2>
+            <div class="bg-[#202020] p-8 rounded-lg space-y-6">
+                <div>
+                    <h3 class="text-xl font-bold mb-3 text-orange-500">1. Forecast Tab</h3>
+                    <ul class="text-gray-400 space-y-2">
+                        <li>• Enter latitude and longitude or use "Locate Me" to get your current position</li>
+                        <li>• Click "Get Forecast" to retrieve weather data</li>
+                        <li>• View current conditions and 7-day forecast</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold mb-3 text-orange-500">2. Historical Tab</h3>
+                    <ul class="text-gray-400 space-y-2">
+                        <li>• Select a date range using the date pickers or quick presets</li>
+                        <li>• Choose parameters to analyze (solar, wind, atmosphere)</li>
+                        <li>• Use Quick Analysis Profiles for pre-configured studies</li>
+                        <li>• Click "Visualize History" to display the data</li>
+                        <li>• Use "Download CSV" to export the data</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold mb-3 text-orange-500">3. Solar Panel Configuration</h3>
+                    <ul class="text-gray-400 space-y-2">
+                        <li>• Panel Tilt: Set the angle of your solar panels (0° = horizontal)</li>
+                        <li>• Panel Azimuth: Set the direction (0° = South, -90° = East, 90° = West)</li>
+                        <li>• Helps calculate Global Tilted Irradiance (GTI) for optimal panel placement</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <div id="contact" class="mt-12 py-8 bg-[#1a1a1a] text-center border-t border-gray-800">
+        <p class="text-gray-400 mb-2">Made with ❤️ using Open-Meteo API</p>
+        <p class="text-gray-500 text-sm">© 2024 Weather Dashboard. Open Source Project.</p>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,36 @@
+{
+  "name": "weather-dashboard",
+  "version": "1.0.0",
+  "description": "A powerful weather analysis tool with real-time forecasting and historical data visualization",
+  "main": "src/index.html",
+  "scripts": {
+    "start": "npx http-server src -p 8080 -o",
+    "serve": "npx http-server src -p 8080",
+    "test": "echo \"No tests configured yet. Add your test suite here.\"",
+    "build": "echo \"This is a static site. No build step required.\"",
+    "lint": "echo \"No linter configured yet. Add your linter here.\""
+  },
+  "keywords": [
+    "weather",
+    "forecast",
+    "historical-data",
+    "solar-analysis",
+    "wind-analysis",
+    "visualization",
+    "open-meteo",
+    "chart.js"
+  ],
+  "author": "Ali Karimi",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/weather-dashboard.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/weather-dashboard/issues"
+  },
+  "homepage": "https://github.com/yourusername/weather-dashboard#readme",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}
